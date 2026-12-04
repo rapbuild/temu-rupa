@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "Cangkir Lumut",
+    "seller": "Studio Lempung",
+    "category": "Keramik",
+    "price": 145000,
+    "stock": 14,
+    "image": "mug",
+    "description": "Cangkir stoneware dengan glasir hijau lumut dan gagang bulat yang nyaman digenggam. Kapasitas sekitar 250 ml. Setiap glasir memiliki corak yang sedikit berbeda."
+  },
+  {
+    "id": 2,
+    "name": "Vas Senja",
+    "seller": "Tanah Bantul",
+    "category": "Keramik",
+    "price": 225000,
+    "stock": 8,
+    "image": "vas",
+    "description": "Vas terakota berleher ramping, dibentuk dengan tangan di Bantul. Tinggi sekitar 19 cm. Cocok untuk ranting kering atau sebagai aksen meja."
+  },
+  {
+    "id": 3,
+    "name": "Tas Anyam Sela",
+    "seller": "Sela Rotan",
+    "category": "Anyaman",
+    "price": 285000,
+    "stock": 10,
+    "image": "rotan",
+    "description": "Tas rotan berwarna madu dengan dua pegangan melengkung. Dianyam rapat dan cukup lapang untuk barang harian berukuran kecil."
+  },
+  {
+    "id": 4,
+    "name": "Selimut Garis Pagi",
+    "seller": "Benang Rumah",
+    "category": "Tekstil",
+    "price": 320000,
+    "stock": 9,
+    "image": "linen",
+    "description": "Selimut ringan warna pasir dengan garis arang dan rumbai di ujung. Ukuran sekitar 120 × 160 cm. Cuci lembut dan keringkan di tempat teduh."
+  },
+  {
+    "id": 5,
+    "name": "Lilin Kayu Teduh",
+    "seller": "Sumbu Studio",
+    "category": "Aroma",
+    "price": 125000,
+    "stock": 18,
+    "image": "lilin",
+    "description": "Lilin beraroma kayu dalam gelas amber dengan tutup. Berat bersih 120 g. Nyalakan di atas permukaan datar dan tahan panas."
+  },
+  {
+    "id": 6,
+    "name": "Mangkuk Jati Alur",
+    "seller": "Raut Kayu",
+    "category": "Kayu",
+    "price": 175000,
+    "stock": 12,
+    "image": "mangkuk",
+    "description": "Mangkuk saji dangkal dari kayu jati dengan gurat alami yang khas. Diameter sekitar 18 cm. Lap hingga kering setelah dicuci."
+  }
+]

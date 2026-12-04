@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: temurupa
+      POSTGRES_USER: temu
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Jalankan sh mulai.sh untuk membuat .env}
+    networks: [database]
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U temu -d temurupa"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: temurupa
+      PGUSER: temu
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Jalankan sh mulai.sh}
+      PGSSLMODE: disable
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:8080}
+      PAYMENT_MODE: ${PAYMENT_MODE:-demo}
+      MIDTRANS_SERVER_KEY: ${MIDTRANS_SERVER_KEY:-}
+      MIDTRANS_SIGNATURE_KEY: ${MIDTRANS_SIGNATURE_KEY:-}
+    networks: [default, database]
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "temurupa", "-health"]
+      interval: 10s
+      timeout: 4s
+      start_period: 10s
+      retries: 8
+volumes:
+  data:
+
+networks:
+  database:
+    internal: true

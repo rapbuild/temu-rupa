@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#283a30" />
+    <meta
+      name="description"
+      content="Temukan keramik, anyaman, tekstil, dan karya buatan tangan untuk ruang sehari-hari di Temu Rupa."
+    />
+    <title>Temu Rupa — Pasar Kriya</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#katalog">Langsung ke katalog</a>
+    <header class="site-header">
+      <div class="wrap head-inner">
+        <a href="/" class="brand" aria-label="Temu Rupa, beranda"
+          ><img src="/assets/mark.svg" alt="" width="36" height="36" />Temu
+          Rupa</a
+        >
+        <nav aria-label="Utama" class="nav">
+          <button class="nav-link active" data-action="catalog">Katalog</button
+          ><button class="nav-link" data-action="shop">Toko saya</button>
+        </nav>
+        <div class="head-tools">
+          <label class="search"
+            ><svg aria-hidden="true">
+              <use href="/assets/icons.svg#search"></use></svg
+            ><input
+              type="search"
+              id="search"
+              placeholder="Cari karya atau perajin"
+              aria-label="Cari karya atau perajin"
+          /></label>
+          <button
+            class="icon-btn"
+            data-action="favorites"
+            aria-label="Lihat favorit"
+            title="Favorit"
+          >
+            <svg aria-hidden="true">
+              <use href="/assets/icons.svg#heart"></use>
+            </svg>
+          </button>
+          <button
+            class="icon-btn cart-icon"
+            data-action="cart"
+            aria-label="Buka keranjang"
+            title="Keranjang"
+          >
+            <svg aria-hidden="true">
+              <use href="/assets/icons.svg#bag"></use></svg
+            ><span id="cart-count" hidden></span>
+          </button>
+          <button
+            class="account-btn"
+            data-action="account"
+            aria-label="Akun saya"
+          >
+            <svg aria-hidden="true">
+              <use href="/assets/icons.svg#user"></use></svg
+            ><span id="account-label">Masuk</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> KURASI KERAMIK</div>
+          <h1 id="hero-title">Rupa baru<br /><em>untuk ruangmu.</em></h1>
+          <p>
+            Temukan keramik buatan tangan perajin lokal, untuk meja pagi dan
+            sudut favorit di rumah.
+          </p>
+          <button class="btn dark hero-cta" data-action="hero-collection">
+            Jelajahi koleksi
+          </button>
+        </div>
+        <figure class="hero-photo">
+          <img
+            src="/assets/studio.webp"
+            fetchpriority="high"
+            width="1500"
+            height="1000"
+            alt="Vas terakota, keramik krem, dan mangkuk tanah liat di bawah cahaya sore"
+          />
+        </figure>
+      </section>
+      <section class="catalog" id="katalog" aria-labelledby="catalog-title">
+        <div class="catalog-title">
+          <div>
+            <p class="eyebrow catalog-overline"><span></span> PASAR KRIYA</p>
+            <h2 id="catalog-title">Jelajahi karya</h2>
+          </div>
+          <label class="sort"
+            ><svg aria-hidden="true">
+              <use href="/assets/icons.svg#sort"></use></svg
+            ><select id="sort" aria-label="Urutkan karya">
+              <option value="curated">Pilihan kurator</option>
+              <option value="new">Terbaru</option>
+              <option value="low">Harga terendah</option>
+              <option value="high">Harga tertinggi</option>
+              <option value="name">Nama A–Z</option></select
+            ><svg class="tiny" aria-hidden="true">
+              <use href="/assets/icons.svg#chevron"></use></svg
+          ></label>
+        </div>
+        <div class="category-line">
+          <div class="filters" id="filters" aria-label="Kategori produk"></div>
+          <span id="result-count" aria-live="polite"></span>
+        </div>
+        <div id="catalog-error" role="alert"></div>
+        <div id="products" class="grid" aria-busy="true"></div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot-inner">
+        <a class="brand small" href="/"
+          ><img src="/assets/mark.svg" alt="" width="28" height="28" />Temu
+          Rupa</a
+        ><span>Pasar karya buatan tangan Indonesia</span
+        ><button class="text-btn" data-action="top">Kembali ke atas</button>
+      </div>
+      <div id="preview-note" class="wrap" hidden>
+        Pratinjau interaktif · Data contoh tersimpan di browser ini. Pembayaran
+        menggunakan simulasi.
+      </div>
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="dialog-shell">
+        <div class="dialog-head">
+          <h2 id="dialog-title"></h2>
+          <button
+            class="icon-btn close"
+            title="Tutup"
+            aria-label="Tutup"
+            data-action="close"
+          >
+            <svg aria-hidden="true">
+              <use href="/assets/icons.svg#close"></use>
+            </svg>
+          </button>
+        </div>
+        <div id="dialog-content"></div>
+      </div>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </body>
+</html>
